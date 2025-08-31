@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useRoom } from "../contexts/RoomContext";
 import { showSuccess, showError, showInfo } from "../utils/toast";
 import {
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 
 const RoomsView = ({ onCreateRoom, onJoinRoom }) => {
+  const navigate = useNavigate();
   const {
     rooms,
     currentRoom,
@@ -25,6 +27,11 @@ const RoomsView = ({ onCreateRoom, onJoinRoom }) => {
   } = useRoom();
   const [showInviteCode, setShowInviteCode] = useState(null);
   const [inviteCode, setInviteCode] = useState("");
+
+  const handleRoomClick = (room) => {
+    const roomSlug = room.name.toLowerCase().replace(/\s+/g, "-");
+    navigate(`/room/${roomSlug}`);
+  };
 
   const handleRoomSelect = async (roomId) => {
     const result = await selectRoom(roomId);
@@ -211,14 +218,18 @@ const RoomsView = ({ onCreateRoom, onJoinRoom }) => {
 
                 <div className="room-footer">
                   <button
-                    className={`btn ${
-                      currentRoom?._id === room._id
-                        ? "btn-outline"
-                        : "btn-primary"
+                    className="btn btn-primary"
+                    onClick={() => handleRoomClick(room)}
+                  >
+                    View Room
+                  </button>
+                  <button
+                    className={`btn btn-outline ${
+                      currentRoom?._id === room._id ? "active" : ""
                     }`}
                     onClick={() => handleRoomSelect(room._id)}
                   >
-                    {currentRoom?._id === room._id ? "Selected" : "Select Room"}
+                    {currentRoom?._id === room._id ? "Selected" : "Select"}
                   </button>
                 </div>
 

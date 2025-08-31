@@ -1,8 +1,7 @@
 import { CheckSquare, Link, Folder, Home, Users } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Sidebar = ({
-  activeView,
-  setActiveView,
   categories,
   selectedCategory,
   setSelectedCategory,
@@ -10,12 +9,28 @@ const Sidebar = ({
   linkCount,
   roomCount,
 }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path) => {
+    if (
+      path === "/tasks" &&
+      (location.pathname === "/" || location.pathname === "/tasks")
+    ) {
+      return true;
+    }
+    if (path === "/rooms" && location.pathname.startsWith("/room")) {
+      return true;
+    }
+    return location.pathname === path;
+  };
+
   return (
     <aside className="sidebar">
       <nav className="sidebar-nav">
         <button
-          className={`nav-item ${activeView === "tasks" ? "active" : ""}`}
-          onClick={() => setActiveView("tasks")}
+          className={`nav-item ${isActive("/tasks") ? "active" : ""}`}
+          onClick={() => navigate("/tasks")}
         >
           <CheckSquare size={20} />
           <span>Tasks</span>
@@ -23,8 +38,8 @@ const Sidebar = ({
         </button>
 
         <button
-          className={`nav-item ${activeView === "links" ? "active" : ""}`}
-          onClick={() => setActiveView("links")}
+          className={`nav-item ${isActive("/links") ? "active" : ""}`}
+          onClick={() => navigate("/links")}
         >
           <Link size={20} />
           <span>Links</span>
@@ -32,8 +47,8 @@ const Sidebar = ({
         </button>
 
         <button
-          className={`nav-item ${activeView === "rooms" ? "active" : ""}`}
-          onClick={() => setActiveView("rooms")}
+          className={`nav-item ${isActive("/rooms") ? "active" : ""}`}
+          onClick={() => navigate("/rooms")}
         >
           <Users size={20} />
           <span>Rooms</span>
